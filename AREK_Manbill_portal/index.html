@@ -6,7 +6,7 @@
   <title>AREK Manbill — Aplikasi Rekap &amp; Evaluasi Kinerja Manbill</title>
   <meta name="description" content="AREK Manbill: Aplikasi Rekap &amp; Evaluasi Kinerja Manbill, portal terpadu Manbill Optimization PLN UP 3 Jawa Timur">
   <meta name="theme-color" content="#0b4f6c">
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,9 +46,10 @@
     /* ---------- Header ---------- */
     .topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
     .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 10px 20px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
-    .brand { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
-    .brand img { width: 40px; height: 40px; }
-    .brand-word { font-weight: 800; font-size: 13px; letter-spacing: .14em; color: var(--brand); margin-top: 2px; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand img { height: 72px; width: auto; display: block; }
+    .brand-sep { width: 1px; height: 44px; background: var(--line); }
+    .brand-word { font-weight: 800; font-size: 15px; letter-spacing: .14em; color: var(--brand); }
     .brand-word b { color: #c58f00; font-weight: 800; }
     .clock { justify-self: end; text-align: right; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
     .clock strong { display: block; color: var(--ink); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -91,29 +92,33 @@
 
     /* ---------- Panel meter (ringkasan APIK) ---------- */
     .meter {
-      background: linear-gradient(160deg, #0d5b7c 0%, #0a4560 100%);
-      color: #fff; border-radius: 22px; padding: 18px 20px 16px; margin-bottom: 22px;
-      border: 1px solid rgba(255,255,255,.14); box-shadow: 0 18px 34px -22px rgba(0, 0, 0, .8);
+      background: var(--surface); color: var(--ink); border-radius: 22px; padding: 16px 18px 14px; margin-bottom: 18px;
+      box-shadow: 0 18px 34px -22px rgba(0, 0, 0, .8);
     }
-    .meter-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-    .meter-head h2 { margin: 0; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .meter-head h2 i { color: var(--volt); }
-    .meter-head .src { font-size: 12.5px; color: #b8d6e4; }
-    .meter-head .src button { background: none; border: 0; color: #fff; font: inherit; text-decoration: underline; cursor: pointer; padding: 0 0 0 4px; }
-    .readouts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-    .readout { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 10px 12px 11px; min-width: 0; }
-    .readout .lbl { font-size: 12.5px; color: #cfe3ec; min-height: 2.6em; line-height: 1.3; }
+    .meter-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .meter-head h2 { margin: 0; font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .meter-head h2 i { color: #c58f00; }
+    .meter-head .abbr { margin: 2px 0 0 25px; font-size: 12.5px; color: #0b5a7a; }
+    .meter-head .abbr b, .rsp .abbr b { font-weight: 700; }
+    .rsp .abbr { margin: 2px 0 0; font-size: 12.5px; color: #8a2a4c; }
+    .meter-side { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 14px; }
+    .meter-head .src { font-size: 12.5px; color: var(--muted); }
+    .meter-head .src button { background: none; border: 0; color: #0b5a7a; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 0 0 0 4px; }
+    .meter-open { font-size: 13px; font-weight: 700; color: #fff; background: #0b5a7a; padding: 7px 12px; border-radius: 999px; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+    .meter-open:hover { background: #08455e; }
+    .readouts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .readout { background: #eaf3f8; border-radius: 12px; padding: 9px 12px 10px; min-width: 0; }
+    .readout .lbl { font-size: 12px; color: var(--muted); min-height: 2.6em; line-height: 1.3; }
     .lcd {
-      margin-top: 6px; background: #0a2633; border-radius: 8px; padding: 6px 10px 4px;
-      font-family: "Share Tech Mono", ui-monospace, monospace; color: var(--lcd); font-size: 28px; line-height: 1.05;
-      text-shadow: 0 0 8px rgba(120, 240, 170, .35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-top: 2px; font-size: 24px; font-weight: 800; line-height: 1.15; color: #0b4f6c; font-variant-numeric: tabular-nums;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .lcd.text { font-size: 19px; padding: 9px 10px 7px; }
-    .readout .sub { font-size: 12px; color: #b8d6e4; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .readout.alert .lcd { color: #ffd66b; text-shadow: 0 0 8px rgba(255, 200, 80, .35); }
-    .meter-msg { font-size: 13.5px; color: #e2eef4; padding: 6px 2px 0; display: none; }
-    .meter.loading .lcd { color: transparent; text-shadow: none; position: relative; }
-    .meter.loading .lcd::after { content: ""; position: absolute; inset: 9px 10px; border-radius: 4px; background: linear-gradient(90deg, #12384a, #1d5068, #12384a); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+    .lcd.text { font-size: 18px; padding: 3px 0 2px; }
+    .readout .sub { font-size: 12px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .readout.alert { background: #fdf1dc; }
+    .readout.alert .lcd { color: #a15c07; }
+    .meter-msg { font-size: 13px; color: var(--muted); padding: 8px 2px 0; display: none; }
+    .meter.loading .lcd { color: transparent; background: linear-gradient(90deg, #dbe8ef, #eef5f8, #dbe8ef); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; border-radius: 6px; }
     @keyframes shimmer { to { background-position: -200% 0; } }
 
     /* ---------- Toolbar ---------- */
@@ -327,13 +332,17 @@
       .dash-band { padding-top: 20px; }
       .topbar-inner { padding: 8px 16px; grid-template-columns: auto 1fr; }
       .topbar-inner .spacer { display: none; }
-      .brand { flex-direction: row; gap: 8px; }
-      .brand-word { margin-top: 0; }
+      .brand { gap: 10px; }
+      .brand img { height: 56px; }
+      .brand-sep { height: 34px; }
+      .brand-word { font-size: 13px; }
       .grid { gap: 12px; }
       .app { padding: 16px 14px 14px; min-height: 136px; gap: 16px; }
       .app h3 { font-size: 15px; }
       .tools, .search, .search input { width: 100%; }
-      .lcd { font-size: 24px; }
+      .lcd { font-size: 21px; }
+      .meter-side { width: 100%; justify-content: space-between; }
+      .meter-head .abbr { margin-left: 0; }
       .readout:first-child { grid-column: 1 / -1; }
       .readout:first-child .lbl { min-height: 0; }
       .readout .sub { white-space: normal; }
@@ -363,7 +372,8 @@
     <div class="topbar-inner">
       <span class="spacer"></span>
       <a class="brand" href="./" aria-label="AREK Manbill, halaman utama">
-        <img src="assets/logo.svg" alt="">
+        <img src="assets/logo-pln.png" alt="PLN Services">
+        <span class="brand-sep" aria-hidden="true"></span>
         <span class="brand-word" id="brandWord">AREK <b>MANBILL</b></span>
       </a>
       <div class="clock" aria-live="off"><strong id="clockTime">--:--</strong><span id="clockDate"></span></div>
@@ -415,8 +425,14 @@
 
       <section class="meter loading" id="meter" aria-labelledby="meterTitle">
         <div class="meter-head">
-          <h2 id="meterTitle"><i class="fa-solid fa-bolt"></i>Ringkasan APIK bulan ini</h2>
+          <div>
+            <h2 id="meterTitle"><i class="fa-solid fa-bolt"></i>Ringkasan APIK bulan ini</h2>
+            <p class="abbr"><b>APIK</b> = Aplikasi Penilaian &amp; Insentif Kinerja</p>
+          </div>
+          <div class="meter-side">
           <span class="src" id="meterSrc">Mengambil data dari APIK...</span>
+          <a class="meter-open" id="meterOpen" href="apik/" target="_blank" rel="noopener">Buka APIK <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </div>
         </div>
         <div class="readouts">
           <div class="readout"><div class="lbl">Periode data kinerja terbaru</div><div class="lcd text" id="rPeriod">Oktober 2026</div><div class="sub" id="rPeriodSub">&nbsp;</div></div>
@@ -432,6 +448,7 @@
         <div class="ts-head">
           <div>
             <h2 id="rsTitle">Monitoring CMC &amp; Sanksi (RESIK)</h2>
+            <p class="abbr"><b>RESIK</b> = Rekam Evaluasi, Sanksi, dan Informasi Konseling</p>
             <p id="rsSub">Mengambil data dari RESIK...</p>
           </div>
           <a id="rsOpen" href="#" target="_blank" rel="noopener">Buka RESIK <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
