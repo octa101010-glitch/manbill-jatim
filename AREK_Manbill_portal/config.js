@@ -24,6 +24,9 @@ window.PORTAL_CONFIG = {
   // Alamat yang dibuka tombol "Buka Dashboard SLA" (kosong = sama dengan slaUrl)
   slaDashboardUrl: "",
 
+  tanpaStandUrl: "https://script.google.com/macros/s/AKfycbyEIP7O03_RHiXWLLmUZ43ybK9HjzOcbxyiaS2vrQFK_YFzY2a0SEMPMAj94I-5OEYK/exec",
+  tanpaStandDashboardUrl: "",
+
   // Kontak bantuan (kosongkan yang tidak dipakai)
   contact: { name: "Admin APIK", whatsapp: "", email: "" },
 
