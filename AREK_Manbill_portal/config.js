@@ -24,6 +24,9 @@ window.PORTAL_CONFIG = {
   // Alamat yang dibuka tombol "Buka Dashboard SLA" (kosong = sama dengan slaUrl)
   slaDashboardUrl: "",
 
+  beresUrl: "https://script.google.com/macros/s/AKfycbzLeLN6p8QlrXaazDToLfNerW9OFRyydFufevOvNyom_BYc2bH9-mSXwA56NwjHYTyOGw/exec",
+  resikDashboardUrl: "",
+  
   resikUrl: "https://script.google.com/macros/s/AKfycbyI2iTGUfiV5PQwyZt0pjovX02bXhCB3YoKNoKmXswNNcV_JZLGsgbv1Adj1xA8fpoXCg/exec",
   resikDashboardUrl: "",
 
